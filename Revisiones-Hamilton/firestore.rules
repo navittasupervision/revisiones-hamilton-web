@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo usuarios que iniciaron sesión (correo y contraseña) pueden
+    // leer y escribir revisiones. Nadie sin cuenta puede ver los datos.
+    match /revisiones/{revisionId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
